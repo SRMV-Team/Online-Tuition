@@ -23,7 +23,7 @@ router.post('/register', upload.single('degreeCertificate'), async (req, res) =>
     timezone,
     email,
     password,
-    preferredSubject
+    preferredSubjects
   } = req.body;
 
   try {
@@ -34,6 +34,16 @@ router.post('/register', upload.single('degreeCertificate'), async (req, res) =>
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    // Handle preferredSubjects as array
+    let subjectsArray = [];
+    if (preferredSubjects) {
+      if (Array.isArray(preferredSubjects)) {
+        subjectsArray = preferredSubjects;
+      } else if (typeof preferredSubjects === 'string') {
+        subjectsArray = preferredSubjects.split(',').map(s => s.trim()).filter(s => s);
+      }
+    }
+
     const newTeacher = new Teacher({
       salutation,
       firstName,
@@ -42,8 +52,9 @@ router.post('/register', upload.single('degreeCertificate'), async (req, res) =>
       mobile,
       timezone,
       password: hashedPassword,
-      preferredSubject,
-      proof: req.file ? req.file.filename : null
+      preferredSubjects: subjectsArray,
+      proof: req.file ? req.file.filename : null,
+      isActive: true
     });
 
     await newTeacher.save();

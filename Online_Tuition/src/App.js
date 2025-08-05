@@ -15,7 +15,6 @@ import TeacherDashboard from './pages/TeacherDashboard';
 import StudentDashboard from './pages/StudentDashboard';
 import Assignments from './pages/Assignments';
 import ExtraClasses from './pages/ExploreMore';
-import AssignWork from './pages/AssignWork';
 import TakeAttendance from './pages/TakeAttendance';
 import StudentQueries from './pages/StudentQueries';
 import RaiseQuery from './pages/RaiseQuery';
@@ -28,9 +27,6 @@ import PaymentHistory from './pages/PaymentHistory';
 import Payments from './pages/Payments';
 import NotFound from './pages/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
-import AssignTeacherPage from './pages/AssignTeacherPage';
-import TeacherSchedulePage from './pages/TeacherSchedulePage';
-// import ApprovedTeachers from './pages/ApprovedTeachers';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -88,6 +84,7 @@ const AppContent = () => {
       )}
       <main className={getMainContentClass()}>
         <Routes>
+
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/subjects" element={<Subjects />} />
@@ -101,7 +98,6 @@ const AppContent = () => {
           <Route path="/student-dashboard" element={<StudentDashboard />} />
           <Route path="/assignments" element={<Assignments />} />
           <Route path="/explore-more" element={<ExtraClasses />} />
-          <Route path="/assign-work" element={<AssignWork />} />
           <Route path="/take-attendance" element={<TakeAttendance />} />
           <Route path="/student-queries" element={<StudentQueries />} />
           <Route path="/queries" element={<RaiseQuery />} />
@@ -113,9 +109,6 @@ const AppContent = () => {
           <Route path="/fee-payment" element={<FeePayment />} />
           <Route path="/payment-history" element={<PaymentHistory />} />
           <Route path="*" element={<NotFound />} />
-          <Route path="/admin/assign/:id" element={<AssignTeacherPage />} />
-          <Route path="/teacher-schedule" element={<TeacherSchedulePage />} />
-          {/* <Route path="/admin/assign/:id" element={<ApprovedTeachers />} /> */}
 
         </Routes>
       </main>

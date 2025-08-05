@@ -132,16 +132,115 @@ Admin Team
 
 router.put("/:id/payment", async (req, res) => {
   try {
-    const student = await Student.findByIdAndUpdate(
+    const student = await Student.findById(req.params.id);
+    if (!student) return res.status(404).json({ message: "Student not found" });
+    
+    // Toggle payment status
+    const newStatus = student.status === "Paid" ? "Unpaid" : "Paid";
+    
+    const updatedStudent = await Student.findByIdAndUpdate(
       req.params.id,
-      { status: "Paid" },
+      { status: newStatus },
       { new: true }
     );
-    if (!student) return res.status(404).json({ message: "Student not found" });
-    res.json(student);
+    
+    res.json(updatedStudent);
   } catch (err) {
     console.error("Payment Update Error:", err);
     res.status(500).json({ message: "❌ Failed to update payment status" });
+  }
+});
+
+// @route   PUT /api/student/:id
+// @desc    Update student details
+// @access  Public (until auth is added)
+router.put("/:id", async (req, res) => {
+  const {
+    salutation,
+    firstName,
+    lastName,
+    email,
+    mobile,
+    class: studentClass,
+    group,
+    emisNumber,
+    approvalStatus,
+    status
+  } = req.body;
+
+  try {
+    // Check if email is being changed and if it already exists
+    if (email) {
+      const existingStudent = await Student.findOne({ 
+        email, 
+        _id: { $ne: req.params.id } 
+      });
+      if (existingStudent) {
+        return res.status(409).json({ message: "Email already registered by another student" });
+      }
+    }
+
+    const updatedStudent = await Student.findByIdAndUpdate(
+      req.params.id,
+      {
+        salutation,
+        firstName,
+        lastName,
+        email,
+        mobile,
+        class: studentClass,
+        group,
+        emisNumber,
+        approvalStatus,
+        status
+      },
+      { new: true }
+    );
+
+    if (!updatedStudent) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+
+    res.json(updatedStudent);
+  } catch (err) {
+    console.error("Student Update Error:", err);
+    res.status(500).json({ message: "❌ Failed to update student" });
+  }
+});
+
+// @route   DELETE /api/student/:id
+// @desc    Delete a student
+// @access  Public (until auth is added)
+router.delete("/:id", async (req, res) => {
+  try {
+    const student = await Student.findByIdAndDelete(req.params.id);
+    
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+
+    res.json({ message: "Student deleted successfully" });
+  } catch (err) {
+    console.error("Student Delete Error:", err);
+    res.status(500).json({ message: "❌ Failed to delete student" });
+  }
+});
+
+// @route   GET /api/student/:id
+// @desc    Get a single student by ID
+// @access  Public (until auth is added)
+router.get("/:id", async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id);
+    
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+
+    res.json(student);
+  } catch (err) {
+    console.error("Fetch Student Error:", err);
+    res.status(500).json({ message: "❌ Failed to fetch student" });
   }
 });
 

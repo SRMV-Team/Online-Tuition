@@ -15,7 +15,7 @@ const app = express();
 // Enable CORS for frontend at localhost:3000
 app.use(cors({
   origin: "http://localhost:3000", // or "*" for public access
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   credentials: true
 }));
 
@@ -42,6 +42,9 @@ app.use('/api/teacher', teacherRoutes);
 
 const LoginRoute = require('./routes/LoginRoute');
 app.use('/api/auth', LoginRoute);
+
+const subjectRoutes = require('./routes/subjectRoutes');
+app.use('/api/subjects', subjectRoutes);
 
 app.use("/uploads", express.static("uploads"));
 

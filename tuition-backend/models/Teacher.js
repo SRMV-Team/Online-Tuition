@@ -1,38 +1,36 @@
-// const mongoose = require('mongoose');
-
-// const teacherSchema = new mongoose.Schema({
-//   salutation: String,
-//   firstName: String,
-//   lastName: String,
-//   mobile: String,
-//   timezone: String,
-//   email: { type: String, required: true, unique: true },
-//   password: { type: String, required: true },
-//   isApproved: { type: Boolean, default: false } // Admin approval
-// });
-
-// module.exports = mongoose.model('Teacher', teacherSchema);
-
-
 // models/Teacher.js
 const mongoose = require('mongoose');
 
 const teacherSchema = new mongoose.Schema({
   salutation: String,
-  firstName: String,
-  lastName: String,
-  email: String,
+  firstName: { type: String, required: true },
+  lastName: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
   mobile: String,
   timezone: String,
-  password: String,
-  preferredSubject: String,
+  password: { type: String, required: true },
+  preferredSubjects: [String], // Changed to array for multiple subjects
   proof: String, // stores uploaded file name
   isApproved: {
     type: Boolean,
     default: false
   },
-  classAssigned: String,
-  subjects: [String]
+  isActive: {
+    type: Boolean,
+    default: true
+  },
+  classAssigned: String, // Keep for backward compatibility
+  classesAssigned: [String], // Support multiple classes
+  subjects: [String], // Assigned subjects
+  joiningDate: {
+    type: Date,
+    default: Date.now
+  },
+  experience: String,
+  qualification: String,
+  notes: String // Admin notes
+}, {
+  timestamps: true // Adds createdAt and updatedAt
 });
 
 module.exports = mongoose.model('Teacher', teacherSchema);
